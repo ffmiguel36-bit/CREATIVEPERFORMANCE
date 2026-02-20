@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Performance | Marketing Digital para Negócios Fitness</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    .font-heading {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    
+    .font-body {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 50%, #0a0a0a 100%);
+    }
+    
+    .purple-glow {
+      box-shadow: 0 0 60px rgba(139, 92, 246, 0.3);
+    }
+    
+    .card-gradient {
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.1) 0%, rgba(0, 0, 0, 0.4) 100%);
+    }
+    
+    .text-gradient {
+      background: linear-gradient(90deg, #a855f7 0%, #7c3aed 50%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+    }
+    
+    .input-style {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .input-style:focus {
+      border-color: #a855f7;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+      outline: none;
+    }
+    
+    .step-card {
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.08) 0%, rgba(0, 0, 0, 0.6) 100%);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+    }
+    
+    .service-card {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(139, 92, 246, 0.15);
+      transition: all 0.3s ease;
+    }
+    
+    .service-card:hover {
+      border-color: rgba(139, 92, 246, 0.5);
+      transform: translateY(-5px);
+    }
+    
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .animate-pulse-slow {
+      animation: pulse-slow 4s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+    
+    .toast {
+      animation: slideIn 0.3s ease-out;
+    }
+    
+    @keyframes slideIn {
+      from {
+        transform: translateY(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+ </head>
+ <body class="h-full gradient-bg text-white font-body overflow-auto">
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-purple-500/20">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 sm:h-20">
+     <div class="flex items-center space-x-2">
+      <img src="https://i.imgur.com/ToXMsZq.png" alt="Creative Performance Logo" class="h-20 sm:h-24 w-auto" loading="lazy" onerror="console.error('Logo failed to load:', this.src); this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-br from-purple-600 to-purple-400 items-center justify-center hidden">
+       <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+       </svg>
+      </div>
+     </div>
+     <div class="hidden md:flex items-center space-x-8">
+      <a href="#inicio" class="text-gray-300 hover:text-white transition-colors">Início</a> <a href="#servicos" class="text-gray-300 hover:text-white transition-colors">O que fazemos</a> <a href="#como-funciona" class="text-gray-300 hover:text-white transition-colors">Como funciona</a> <a href="#contato" class="text-gray-300 hover:text-white transition-colors">Contato</a>
+     </div><a href="#formulario" class="btn-primary px-4 py-2 sm:px-6 sm:py-2.5 rounded-full font-semibold text-sm sm:text-base"> Falar com especialista </a>
+    </div>
+   </div>
+  </nav><!-- Hero Section -->
+  <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+   <!-- Background Elements -->
+   <div class="absolute inset-0 overflow-hidden">
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl animate-pulse-slow"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-500/15 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+   </div><!-- Grid Pattern -->
+   <div class="absolute inset-0 opacity-10">
+    <div class="absolute inset-0" style="background-image: linear-gradient(rgba(139, 92, 246, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 92, 246, 0.3) 1px, transparent 1px); background-size: 50px 50px;"></div>
+   </div>
+   <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="inline-flex items-center space-x-2 bg-purple-500/10 border border-purple-500/30 rounded-full px-4 py-2 mb-6 sm:mb-8">
+     <span class="w-2 h-2 bg-purple-400 rounded-full animate-pulse"></span> <span class="text-purple-300 text-sm font-medium">Especialistas em Marketing Fitness</span>
+    </div>
+    <h1 id="hero-title" class="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 sm:mb-8">Escalamos <span class="text-gradient">negócios fitness</span><br class="hidden sm:block">
+      através do marketing digital</h1>
+    <p id="hero-subtitle" class="text-lg sm:text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-8 sm:mb-12 leading-relaxed">Mais alunos, mais faturamento e previsibilidade de vendas para academias, personal trainers, studios e marcas do segmento fitness.</p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+     <a href="#formulario" id="cta-button" class="btn-primary px-8 py-4 rounded-full font-bold text-lg w-full sm:w-auto"> Quero escalar meu negócio fitness </a> <a href="#servicos" class="flex items-center space-x-2 text-gray-300 hover:text-white transition-colors"> <span>Saiba mais</span>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+      </svg></a>
+    </div><!-- Stats -->
+    <div class="grid grid-cols-3 gap-4 sm:gap-8 mt-16 sm:mt-20 max-w-2xl mx-auto">
+     <div class="text-center">
+      <div class="font-heading text-2xl sm:text-4xl font-bold text-gradient">
+       +500
+      </div>
+      <div class="text-gray-400 text-xs sm:text-sm mt-1">
+       Clientes atendidos
+      </div>
+     </div>
+     <div class="text-center">
+      <div class="font-heading text-2xl sm:text-4xl font-bold text-gradient">
+       R$50M+
+      </div>
+      <div class="text-gray-400 text-xs sm:text-sm mt-1">
+       Em vendas geradas
+      </div>
+     </div>
+     <div class="text-center">
+      <div class="font-heading text-2xl sm:text-4xl font-bold text-gradient">
+       3x
+      </div>
+      <div class="text-gray-400 text-xs sm:text-sm mt-1">
+       ROI médio
+      </div>
+     </div>
+    </div>
+   </div><!-- Scroll Indicator -->
+   <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+    <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+    </svg>
+   </div>
+  </section><!-- O que fazemos -->
+  <section id="servicos" class="py-20 sm:py-32 relative">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 sm:mb-16">
+     <span class="text-purple-400 font-semibold text-sm uppercase tracking-wider">Nossos Serviços</span>
+     <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mt-4">O que <span class="text-gradient">fazemos</span></h2>
+     <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Soluções completas de marketing digital focadas em resultados reais para o mercado fitness.</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+     <!-- Service 1 -->
+     <div class="service-card rounded-2xl p-6 sm:p-8">
+      <div class="w-14 h-14 rounded-xl bg-purple-500/20 flex items-center justify-center mb-6">
+       <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+       </svg>
+      </div>
+      <h3 class="font-heading text-xl font-bold mb-3">Tráfego Pago</h3>
+      <p class="text-gray-400 leading-relaxed">Campanhas estratégicas no Meta Ads e Google Ads para atrair leads qualificados e aumentar suas matrículas.</p>
+     </div><!-- Service 2 -->
+     <div class="service-card rounded-2xl p-6 sm:p-8">
+      <div class="w-14 h-14 rounded-xl bg-purple-500/20 flex items-center justify-center mb-6">
+       <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+       </svg>
+      </div>
+      <h3 class="font-heading text-xl font-bold mb-3">Captação de Leads</h3>
+      <p class="text-gray-400 leading-relaxed">Estratégias comprovadas para gerar leads qualificados interessados em academias, personal e serviços fitness.</p>
+     </div><!-- Service 3 -->
+     <div class="service-card rounded-2xl p-6 sm:p-8">
+      <div class="w-14 h-14 rounded-xl bg-purple-500/20 flex items-center justify-center mb-6">
+       <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+       </svg>
+      </div>
+      <h3 class="font-heading text-xl font-bold mb-3">Escala de Resultados</h3>
+      <p class="text-gray-400 leading-relaxed">Metodologia focada em escalar seu faturamento de forma previsível e sustentável mês após mês.</p>
+     </div><!-- Service 4 -->
+     <div class="service-card rounded-2xl p-6 sm:p-8">
+      <div class="w-14 h-14 rounded-xl bg-purple-500/20 flex items-center justify-center mb-6">
+       <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+       </svg>
+      </div>
+      <h3 class="font-heading text-xl font-bold mb-3">Estratégia Personalizada</h3>
+      <p class="text-gray-400 leading-relaxed">Plano de ação sob medida para o seu negócio, considerando seu público, região e objetivos específicos.</p>
+     </div><!-- Service 5 -->
+     <div class="service-card rounded-2xl p-6 sm:p-8">
+      <div class="w-14 h-14 rounded-xl bg-purple-500/20 flex items-center justify-center mb-6">
+       <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+       </svg>
+      </div>
+      <h3 class="font-heading text-xl font-bold mb-3">Posicionamento Digital</h3>
+      <p class="text-gray-400 leading-relaxed">Construção de autoridade e branding que posiciona sua marca como referência no mercado fitness.</p>
+     </div><!-- Service 6 -->
+     <div class="service-card rounded-2xl p-6 sm:p-8">
+      <div class="w-14 h-14 rounded-xl bg-purple-500/20 flex items-center justify-center mb-6">
+       <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+       </svg>
+      </div>
+      <h3 class="font-heading text-xl font-bold mb-3">Relatórios e Métricas</h3>
+      <p class="text-gray-400 leading-relaxed">Acompanhamento transparente com dashboards e relatórios detalhados sobre o desempenho das campanhas.</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Como funciona -->
+  <section id="como-funciona" class="py-20 sm:py-32 relative">
+   <div class="absolute inset-0 bg-gradient-to-b from-transparent via-purple-900/10 to-transparent"></div>
+   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 sm:mb-16">
+     <span class="text-purple-400 font-semibold text-sm uppercase tracking-wider">Metodologia</span>
+     <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mt-4">Como <span class="text-gradient">funciona</span></h2>
+     <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Processo simples e eficiente para transformar seu negócio fitness.</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+     <!-- Step 1 -->
+     <div class="step-card rounded-2xl p-6 sm:p-8 relative">
+      <div class="absolute -top-4 -left-4 w-12 h-12 rounded-full bg-gradient-to-br from-purple-600 to-purple-400 flex items-center justify-center font-heading font-bold text-xl">
+       1
+      </div>
+      <div class="pt-6">
+       <h3 class="font-heading text-xl font-bold mb-3">Análise do Negócio</h3>
+       <p class="text-gray-400 leading-relaxed">Entendemos seu modelo de negócio, público-alvo, concorrência e objetivos de crescimento.</p>
+      </div>
+     </div><!-- Step 2 -->
+     <div class="step-card rounded-2xl p-6 sm:p-8 relative">
+      <div class="absolute -top-4 -left-4 w-12 h-12 rounded-full bg-gradient-to-br from-purple-600 to-purple-400 flex items-center justify-center font-heading font-bold text-xl">
+       2
+      </div>
+      <div class="pt-6">
+       <h3 class="font-heading text-xl font-bold mb-3">Estratégia Personalizada</h3>
+       <p class="text-gray-400 leading-relaxed">Criamos um plano de marketing sob medida com as melhores táticas para seu segmento.</p>
+      </div>
+     </div><!-- Step 3 -->
+     <div class="step-card rounded-2xl p-6 sm:p-8 relative">
+      <div class="absolute -top-4 -left-4 w-12 h-12 rounded-full bg-gradient-to-br from-purple-600 to-purple-400 flex items-center justify-center font-heading font-bold text-xl">
+       3
+      </div>
+      <div class="pt-6">
+       <h3 class="font-heading text-xl font-bold mb-3">Execução e Otimização</h3>
+       <p class="text-gray-400 leading-relaxed">Implementamos as campanhas e otimizamos continuamente para maximizar resultados.</p>
+      </div>
+     </div><!-- Step 4 -->
+     <div class="step-card rounded-2xl p-6 sm:p-8 relative">
+      <div class="absolute -top-4 -left-4 w-12 h-12 rounded-full bg-gradient-to-br from-purple-600 to-purple-400 flex items-center justify-center font-heading font-bold text-xl">
+       4
+      </div>
+      <div class="pt-6">
+       <h3 class="font-heading text-xl font-bold mb-3">Escala de Resultados</h3>
+       <p class="text-gray-400 leading-relaxed">Escalamos suas vendas de forma previsível e sustentável mês após mês.</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Formulário -->
+  <section id="formulario" class="py-20 sm:py-32 relative">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+     <!-- Left Content -->
+     <div>
+      <span class="text-purple-400 font-semibold text-sm uppercase tracking-wider">Vamos conversar</span>
+      <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mt-4 leading-tight">Pronto para <span class="text-gradient">escalar</span> seu negócio fitness?</h2>
+      <p class="text-gray-400 mt-6 text-lg leading-relaxed">Preencha o formulário ao lado e nossa equipe entrará em contato para entender seu negócio e apresentar uma estratégia personalizada.</p>
+      <div class="mt-8 space-y-4">
+       <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center">
+         <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+         </svg>
+        </div><span class="text-gray-300">Análise gratuita do seu negócio</span>
+       </div>
+       <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center">
+         <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+         </svg>
+        </div><span class="text-gray-300">Estratégia personalizada para seu nicho</span>
+       </div>
+       <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center">
+         <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+         </svg>
+        </div><span class="text-gray-300">Sem compromisso, 100% gratuito</span>
+       </div>
+      </div>
+     </div><!-- Form -->
+     <div class="card-gradient rounded-3xl p-6 sm:p-8 lg:p-10 purple-glow">
+      <form id="lead-form" class="space-y-5">
+       <div>
+        <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Nome completo *</label> <input type="text" id="name" name="name" required class="input-style w-full px-4 py-3 rounded-xl text-white placeholder-gray-500" placeholder="Seu nome">
+       </div>
+       <div>
+        <label for="company" class="block text-sm font-medium text-gray-300 mb-2">Nome da empresa *</label> <input type="text" id="company" name="company" required class="input-style w-full px-4 py-3 rounded-xl text-white placeholder-gray-500" placeholder="Nome do seu negócio">
+       </div>
+       <div>
+        <label for="niche" class="block text-sm font-medium text-gray-300 mb-2">Nicho *</label> <select id="niche" name="niche" required class="input-style w-full px-4 py-3 rounded-xl text-white"> <option value="" class="bg-gray-900">Selecione seu nicho</option> <option value="academia" class="bg-gray-900">Academia</option> <option value="personal" class="bg-gray-900">Personal Trainer</option> <option value="studio" class="bg-gray-900">Studio (Pilates, CrossFit, etc)</option> <option value="marca-fitness" class="bg-gray-900">Marca/Loja Fitness</option> <option value="nutricionista" class="bg-gray-900">Nutricionista</option> <option value="outro" class="bg-gray-900">Outro</option> </select>
+       </div>
+       <div>
+        <label for="revenue" class="block text-sm font-medium text-gray-300 mb-2">Faturamento mensal *</label> <select id="revenue" name="revenue" required class="input-style w-full px-4 py-3 rounded-xl text-white"> <option value="" class="bg-gray-900">Selecione uma faixa</option> <option value="ate-10k" class="bg-gray-900">Até R$ 10.000</option> <option value="10k-30k" class="bg-gray-900">R$ 10.000 - R$ 30.000</option> <option value="30k-50k" class="bg-gray-900">R$ 30.000 - R$ 50.000</option> <option value="50k-100k" class="bg-gray-900">R$ 50.000 - R$ 100.000</option> <option value="100k-plus" class="bg-gray-900">Acima de R$ 100.000</option> </select>
+       </div>
+       <div>
+        <label for="email" class="block text-sm font-medium text-gray-300 mb-2">E-mail *</label> <input type="email" id="email" name="email" required class="input-style w-full px-4 py-3 rounded-xl text-white placeholder-gray-500" placeholder="seu@email.com">
+       </div>
+       <div>
+        <label for="phone" class="block text-sm font-medium text-gray-300 mb-2">WhatsApp *</label> <input type="tel" id="phone" name="phone" required class="input-style w-full px-4 py-3 rounded-xl text-white placeholder-gray-500" placeholder="(00) 00000-0000">
+       </div><button type="submit" id="submit-btn" class="btn-primary w-full py-4 rounded-xl font-bold text-lg mt-6 flex items-center justify-center space-x-2"> <span>Quero escalar meu faturamento</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg></button>
+      </form>
+      <p class="text-gray-500 text-xs text-center mt-4">Seus dados estão seguros e não serão compartilhados.</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Contato -->
+  <section id="contato" class="py-20 sm:py-32 relative">
+   <div class="absolute inset-0 bg-gradient-to-b from-transparent via-purple-900/10 to-transparent"></div>
+   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <span class="text-purple-400 font-semibold text-sm uppercase tracking-wider">Contato</span>
+    <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mt-4">Fale <span class="text-gradient">conosco</span></h2>
+    <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Entre em contato diretamente com nossa equipe.</p>
+    <div class="grid sm:grid-cols-2 gap-6 sm:gap-8 max-w-2xl mx-auto mt-12">
+     <!-- WhatsApp --> <a href="https://wa.me/5561998237186" target="_blank" rel="noopener noreferrer" class="service-card rounded-2xl p-6 sm:p-8 flex flex-col items-center">
+      <div class="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mb-4">
+       <svg class="w-8 h-8 text-green-400" fill="currentColor" viewbox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+       </svg>
+      </div><h3 class="font-heading text-xl font-bold mb-2">WhatsApp</h3><p id="whatsapp-display" class="text-gray-300">(61) 99823-7186</p></a> <!-- Email --> <a href="mailto:creativeperformancemkt@gmail.com" class="service-card rounded-2xl p-6 sm:p-8 flex flex-col items-center">
+      <div class="w-16 h-16 rounded-full bg-purple-500/20 flex items-center justify-center mb-4">
+       <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+       </svg>
+      </div><h3 class="font-heading text-xl font-bold mb-2">E-mail</h3><p id="email-display" class="text-gray-300 break-all">creativeperformancemkt@gmail.com</p></a>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="py-12 border-t border-purple-500/20">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+     <div class="flex items-center space-x-2">
+      <img src="https://i.imgur.com/ToXMsZq.png" alt="Creative Performance Logo" class="h-20 w-auto" loading="lazy" onerror="console.error('Logo failed to load:', this.src); this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-purple-400 items-center justify-center hidden">
+       <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+       </svg>
+      </div>
+     </div>
+     <nav class="flex items-center space-x-8">
+      <a href="#inicio" class="text-gray-400 hover:text-white transition-colors text-sm">Início</a> <a href="#servicos" class="text-gray-400 hover:text-white transition-colors text-sm">O que fazemos</a> <a href="#contato" class="text-gray-400 hover:text-white transition-colors text-sm">Contato</a>
+     </nav>
+     <div class="text-center md:text-right">
+      <p class="text-gray-500 text-sm">© 2024 Creative Performance. Todos os direitos reservados.</p>
+      <p class="text-gray-600 text-xs mt-1">CNPJ: 56.310.789/0001-78</p>
+     </div>
+    </div>
+   </div>
+  </footer><!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50"></div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      hero_title: 'Escalamos <span class="text-gradient">negócios fitness</span><br class="hidden sm:block"> através do marketing digital',
+      hero_subtitle: 'Mais alunos, mais faturamento e previsibilidade de vendas para academias, personal trainers, studios e marcas do segmento fitness.',
+      cta_button: 'Quero escalar meu negócio fitness',
+      whatsapp_number: '(61) 99823-7186',
+      email_contact: 'creativeperformancemkt@gmail.com',
+      background_color: '#0a0a0a',
+      primary_color: '#7c3aed',
+      text_color: '#ffffff',
+      secondary_color: '#a855f7',
+      accent_color: '#22c55e'
+    };
+
+    let config = { ...defaultConfig };
+    let currentRecordCount = 0;
+
+    // Show toast notification
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast px-6 py-4 rounded-xl shadow-lg flex items-center space-x-3 ${
+        type === 'success' ? 'bg-green-500' : type === 'error' ? 'bg-red-500' : 'bg-purple-500'
+      }`;
+      toast.innerHTML = `
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          ${type === 'success' 
+            ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>'
+            : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>'}
+        </svg>
+        <span class="text-white font-medium">${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // Data handler for Data SDK
+    const dataHandler = {
+      onDataChanged(data) {
+        currentRecordCount = data.length;
+      }
+    };
+
+    // Form submission handler
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submit-btn');
+      const originalText = submitBtn.innerHTML;
+      
+      // Check record limit
+      if (currentRecordCount >= 999) {
+        showToast('Limite de registros atingido. Tente novamente mais tarde.', 'error');
+        return;
+      }
+      
+      // Show loading state
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `
+        <svg class="animate-spin w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <span>Enviando...</span>
+      `;
+      
+      const formData = {
+        name: document.getElementById('name').value,
+        company: document.getElementById('company').value,
+        niche: document.getElementById('niche').value,
+        revenue: document.getElementById('revenue').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        created_at: new Date().toISOString()
+      };
+      
+      try {
+        // Send email via EmailJS
+        if (window.emailjs) {
+          await emailjs.send('service_bij222w', 'template_7fcymdo', {
+            name: formData.name,
+            company: formData.company,
+            niche: formData.niche,
+            revenue: formData.revenue,
+            email: formData.email,
+            phone: formData.phone,
+            date: new Date().toLocaleString('pt-BR')
+          });
+        }
+
+        // Save to Data SDK
+        if (window.dataSdk) {
+          const result = await window.dataSdk.create(formData);
+          
+          if (result.isOk) {
+            showToast('Obrigado! Entraremos em contato em breve.', 'success');
+            document.getElementById('lead-form').reset();
+          } else {
+            showToast('Erro ao enviar. Tente novamente.', 'error');
+          }
+        } else {
+          // Fallback if SDK not available
+          showToast('Obrigado! Entraremos em contato em breve.', 'success');
+          document.getElementById('lead-form').reset();
+        }
+      } catch (error) {
+        showToast('Erro ao enviar. Tente novamente.', 'error');
+      }
+      
+      // Restore button
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalText;
+    }
+
+    // Update UI based on config
+    function onConfigChange(cfg) {
+      config = { ...defaultConfig, ...cfg };
+      
+      // Update hero title
+      const heroTitle = document.getElementById('hero-title');
+      if (heroTitle) heroTitle.innerHTML = config.hero_title || defaultConfig.hero_title;
+      
+      // Update hero subtitle
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      if (heroSubtitle) heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      
+      // Update CTA button
+      const ctaButton = document.getElementById('cta-button');
+      if (ctaButton) ctaButton.textContent = config.cta_button || defaultConfig.cta_button;
+      
+      // Update contact displays
+      const whatsappDisplay = document.getElementById('whatsapp-display');
+      if (whatsappDisplay) whatsappDisplay.textContent = config.whatsapp_number || defaultConfig.whatsapp_number;
+      
+      const emailDisplay = document.getElementById('email-display');
+      if (emailDisplay) emailDisplay.textContent = config.email_contact || defaultConfig.email_contact;
+    }
+
+    // Map to capabilities for color/font editing
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => {
+              cfg.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => cfg.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              cfg.primary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => {
+              cfg.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => cfg.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              cfg.secondary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_color: value });
+            }
+          },
+          {
+            get: () => cfg.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              cfg.accent_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    // Map to edit panel values
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['hero_title', cfg.hero_title || defaultConfig.hero_title],
+        ['hero_subtitle', cfg.hero_subtitle || defaultConfig.hero_subtitle],
+        ['cta_button', cfg.cta_button || defaultConfig.cta_button],
+        ['whatsapp_number', cfg.whatsapp_number || defaultConfig.whatsapp_number],
+        ['email_contact', cfg.email_contact || defaultConfig.email_contact]
+      ]);
+    }
+
+    // Initialize EmailJS
+    function initEmailJS() {
+      if (window.emailjs) {
+        emailjs.init('KFSVg5RIzRaWu6RH8');
+      }
+    }
+
+    // Initialize everything
+    async function init() {
+      // Initialize EmailJS first
+      initEmailJS();
+
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues
+        });
+      }
+      
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        const initResult = await window.dataSdk.init(dataHandler);
+        if (!initResult.isOk) {
+          console.error('Failed to initialize data SDK');
+        }
+      }
+      
+      // Setup form handler
+      const form = document.getElementById('lead-form');
+      if (form) {
+        form.addEventListener('submit', handleFormSubmit);
+      }
+      
+      // Initial render
+      onConfigChange(config);
+    }
+
+    // Start initialization
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d0c0661d3f1caf2',t:'MTc3MTU2OTc1Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
